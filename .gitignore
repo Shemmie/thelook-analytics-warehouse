@@ -1,0 +1,21 @@
+# ---- secrets -------------------------------------------------------------
+secrets/*
+!secrets/.gitkeep
+.env
+*sa.json
+*-key.json
+
+# ---- python --------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+
+# ---- os / editors --------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
