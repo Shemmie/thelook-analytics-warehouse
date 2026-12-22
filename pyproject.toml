@@ -6,6 +6,8 @@ requires-python = ">=3.10,<3.14"
 dependencies = [
     "google-cloud-bigquery>=3.25",
     "python-dotenv>=1.0",
+    "requests>=2.31",
+    "pyyaml>=6.0",
     "dbt-core>=1.11,<1.12",
     "dbt-bigquery>=1.11,<1.12",
 ]

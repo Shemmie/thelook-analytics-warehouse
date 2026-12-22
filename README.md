@@ -43,5 +43,5 @@ Built in 8 milestones, one at a time. Still in progress.
 | 4 | Marts: dimensions and facts | done |
 | 5 | Data quality tests and CI | done |
 | 6 | Airflow orchestration | done |
-| 7 | Metabase dashboards | in progress |
-| 8 | Documentation and release | |
+| 7 | Metabase dashboards | done |
+| 8 | Documentation and release | in progress |

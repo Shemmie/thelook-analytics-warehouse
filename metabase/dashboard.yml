@@ -1,0 +1,112 @@
+# The dashboard as code. Each card's SQL is in questions/.
+# The Metabase grid is 24 columns wide: at is [row, column], size is [width, height].
+# "settings" is passed to Metabase as it is.
+name: Sales overview
+
+cards:
+  - {heading: "Monthly performance", at: [0, 0]}
+
+  - title: Net revenue
+    sql: monthly_kpis
+    display: smartscalar
+    dollars: [net_revenue]
+    settings: {scalar.field: net_revenue}
+    at: [1, 0]
+    size: [6, 3]
+  - title: Orders
+    sql: monthly_kpis
+    display: smartscalar
+    settings: {scalar.field: orders}
+    at: [1, 6]
+    size: [6, 3]
+  - title: Average order value
+    sql: monthly_kpis
+    display: smartscalar
+    dollars: [average_order_value]
+    settings: {scalar.field: average_order_value}
+    at: [1, 12]
+    size: [6, 3]
+  - title: Cancelled or returned (%)
+    sql: monthly_kpis
+    display: smartscalar
+    settings: {scalar.field: percent_lost, scalar.switch_positive_negative: true} # less is better
+    at: [1, 18]
+    size: [6, 3]
+
+  - {heading: "Sales over time", at: [4, 0]}
+
+  - title: Net revenue per day
+    sql: daily_revenue
+    display: line
+    x: order_date
+    y: {net_revenue: ["Each day", "#8d949e"], average_28_days: ["28-day average", "#257de0"]}
+    dollars: [net_revenue, average_28_days]
+    at: [5, 0]
+    size: [24, 6]
+  - title: Monthly orders by status
+    sql: order_outcomes
+    display: bar
+    x: month
+    y:
+      completed: ["Completed", "#257de0"]
+      cancelled_or_returned: ["Cancelled or returned", "#f47230"]
+      in_progress: ["Still in progress", "#00b894"]
+    settings: {stackable.stack_type: stacked}
+    at: [11, 0]
+    size: [12, 6]
+  - title: "Monthly revenue: new vs returning customers"
+    sql: new_and_returning
+    display: bar
+    x: month
+    y: {new_customers: ["New customers", "#257de0"], returning_customers: ["Returning customers", "#f47230"]}
+    dollars: [new_customers, returning_customers]
+    settings: {stackable.stack_type: stacked}
+    at: [11, 12]
+    size: [12, 6]
+
+  - {heading: "What sells", at: [17, 0]}
+
+  - title: Top 10 categories by net revenue
+    sql: revenue_by_category
+    display: row
+    x: category
+    y: {net_revenue: ["Net revenue", "#257de0"]}
+    dollars: [net_revenue]
+    at: [18, 0]
+    size: [12, 8]
+  - title: Best-selling product in each category
+    sql: top_product_per_category
+    display: table
+    labels: {category: Category, net_revenue: Net revenue, margin_percent: "Margin (%)", product_name: Product} # also the column order
+    dollars: [net_revenue]
+    bars: [net_revenue]
+    at: [18, 12]
+    size: [12, 8]
+
+  - {heading: "Who buys", at: [26, 0]}
+
+  - title: Net revenue by country
+    sql: revenue_by_country
+    display: map
+    dollars: [net_revenue]
+    settings: {map.type: region, map.region: world_countries, map.dimension: country, map.metric: net_revenue}
+    at: [27, 0]
+    size: [14, 8]
+  - title: Net revenue by how customers found the shop
+    sql: revenue_by_source
+    display: row
+    x: traffic_source
+    y: {net_revenue: ["Net revenue", "#257de0"]}
+    dollars: [net_revenue]
+    at: [27, 14]
+    size: [10, 8]
+
+  - {heading: "From visit to purchase", at: [35, 0]}
+
+  - title: How far visitors get
+    sql: purchase_funnel
+    display: funnel
+    labels: {step: Step, visits: Visits}
+    settings: {funnel.dimension: step, funnel.metric: visits}
+    at: [36, 0]
+    size: [24, 6]
