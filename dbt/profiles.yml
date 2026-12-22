@@ -1,0 +1,15 @@
+# Safe to commit: every value comes from .env.
+#
+# "oauth" uses your gcloud login, or the key file in
+# GOOGLE_APPLICATION_CREDENTIALS when that is set.
+thelook:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('BQ_STAGING_DATASET', 'staging') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      maximum_bytes_billed: "{{ env_var('BQ_MAX_BYTES_BILLED', '5368709120') | as_number }}"
+      threads: 4

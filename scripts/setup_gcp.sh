@@ -75,7 +75,7 @@ mk_dataset() {
   fi
 }
 mk_dataset "$BQ_RAW_DATASET"     "Bronze: byte-for-byte copies of bigquery-public-data.thelook_ecommerce"
-mk_dataset "$BQ_STAGING_DATASET" "Silver: cleaned, typed, deduplicated views (dbt staging models)"
+mk_dataset "$BQ_STAGING_DATASET" "Silver: cleaned, typed views (dbt staging models)"
 mk_dataset "$BQ_MARTS_DATASET"   "Gold: dimensional model and BI aggregates (dbt marts)"
 
 green "==> creating service account"

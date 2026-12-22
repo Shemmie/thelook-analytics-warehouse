@@ -1,9 +1,10 @@
 SHELL := /bin/bash
 PYTHON ?= python3
 BIN := .venv/bin
+DBT := set -a; source .env; set +a; cd dbt && ../$(BIN)/dbt
 .DEFAULT_GOAL := help
 
-.PHONY: help setup env lint fmt test gcp-setup gcp-verify gcp-teardown load validate-all
+.PHONY: help setup env lint fmt test gcp-setup gcp-verify gcp-teardown load transform validate-all
 
 help:  ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -13,6 +14,8 @@ env:  ## Create .env from the template if it does not exist
 	@test -f .env && echo ".env already exists" || (cp .env.example .env && echo "created .env - now edit GCP_PROJECT_ID")
 
 setup: env  ## Create .venv and install everything into it
+	@$(PYTHON) -c 'import sys; sys.exit(not (3, 10) <= sys.version_info[:2] <= (3, 13))' || \
+	 (echo "dbt needs Python 3.10 to 3.13. Try: make setup PYTHON=python3.12" && exit 1)
 	$(PYTHON) -m venv .venv
 	$(BIN)/pip install --quiet -e ".[dev]"
 
@@ -36,6 +39,9 @@ gcp-teardown:  ## Delete the datasets and service account
 
 load:  ## Load the public tables into the raw dataset
 	$(BIN)/python -m python.extract.thelook_loader
+
+transform:  ## Build and test the dbt models
+	$(DBT) build --profiles-dir .
 
 validate-all: lint test  ## Everything that must pass before a commit
 	@echo "all checks passed"

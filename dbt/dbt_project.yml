@@ -1,0 +1,13 @@
+name: thelook
+version: "1.0.0"
+config-version: 2
+profile: thelook
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  thelook:
+    staging:
+      +materialized: view
+      +schema: "{{ env_var('BQ_STAGING_DATASET', 'staging') }}"
