@@ -33,6 +33,12 @@ red "This will PERMANENTLY delete, in project $GCP_PROJECT_ID:"
 echo "  datasets : $BQ_RAW_DATASET, $BQ_STAGING_DATASET, $BQ_MARTS_DATASET (and every table in them)"
 echo "  service account: $SA_EMAIL"
 echo
+echo "Tables in those datasets right now - check none of them belong to something else:"
+for ds in "$BQ_RAW_DATASET" "$BQ_STAGING_DATASET" "$BQ_MARTS_DATASET"; do
+  echo "  [$ds]"
+  bq ls --max_results=1000 "${GCP_PROJECT_ID}:${ds}" 2>/dev/null | sed 's/^/  /' || echo "    (does not exist)"
+done
+echo
 read -r -p "Type the project id to confirm: " CONFIRM
 [[ "$CONFIRM" == "$GCP_PROJECT_ID" ]] || { echo "aborted"; exit 1; }
 

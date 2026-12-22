@@ -113,14 +113,15 @@ fi
 
 echo
 echo "[7] python config"
-if (cd "$ROOT" && python3 -c "
+PY="$ROOT/.venv/bin/python"; [[ -x "$PY" ]] || PY=python3
+if (cd "$ROOT" && "$PY" -c "
 from python.utils.config import load_settings
 s = load_settings()
 print('    project', s.project_id, '| location', s.location, '| cap', s.max_bytes_billed, 'bytes')
 " 2>/dev/null); then
   ok "python/utils/config.py loads .env cleanly"
 else
-  bad "config failed to load (pip install -e '.[dev]' first, then check .env)"
+  bad "config failed to load (run make setup first, then check .env)"
 fi
 
 echo

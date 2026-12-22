@@ -1,4 +1,6 @@
 SHELL := /bin/bash
+PYTHON ?= python3
+BIN := .venv/bin
 .DEFAULT_GOAL := help
 
 .PHONY: help setup env lint fmt test gcp-setup gcp-verify gcp-teardown validate-all
@@ -10,17 +12,18 @@ help:  ## Show this help
 env:  ## Create .env from the template if it does not exist
 	@test -f .env && echo ".env already exists" || (cp .env.example .env && echo "created .env - now edit GCP_PROJECT_ID")
 
-setup: env  ## Install the package and dev dependencies
-	python3 -m pip install -e ".[dev]"
+setup: env  ## Create .venv and install everything into it
+	$(PYTHON) -m venv .venv
+	$(BIN)/pip install --quiet -e ".[dev]"
 
 lint:  ## ruff
-	ruff check .
+	$(BIN)/ruff check .
 
 fmt:  ## ruff format
-	ruff format .
+	$(BIN)/ruff format .
 
 test:  ## pytest (no network, no credentials needed)
-	pytest
+	$(BIN)/pytest
 
 gcp-setup:  ## Create BigQuery datasets, service account and grants
 	./scripts/setup_gcp.sh

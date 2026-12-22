@@ -91,10 +91,16 @@ fi
 green "==> granting roles"
 # Project level: may start query jobs. Deliberately NOT bigquery.admin or
 # dataEditor at project level - data access is granted per dataset below.
-gcloud projects add-iam-policy-binding "$GCP_PROJECT_ID" \
-  --member="serviceAccount:${SA_EMAIL}" \
-  --role="roles/bigquery.jobUser" \
-  --condition=None --quiet >/dev/null
+# A service account created a moment ago can take a few seconds to be visible
+# to IAM, so the grant is retried.
+for attempt in 1 2 3 4 5; do
+  gcloud projects add-iam-policy-binding "$GCP_PROJECT_ID" \
+    --member="serviceAccount:${SA_EMAIL}" \
+    --role="roles/bigquery.jobUser" \
+    --condition=None --quiet >/dev/null && break
+  [[ "$attempt" == 5 ]] && { red "  could not grant the role"; exit 1; }
+  echo "  service account not ready yet, retrying..."; sleep 5
+done
 echo "  roles/bigquery.jobUser on the project"
 
 # Dataset level, via SQL DCL - the only reliable CLI path for dataset grants.
