@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: One row per customer, with their order history summed up.
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: lifetime_revenue
+        description: Net revenue across all of the customer's orders.
+
+  - name: dim_products
+    description: One row per product.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: fct_order_items
+    description: One row per product line in an order.
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+      - name: gross_revenue
+        description: Sale price of every item, whatever happened to the order.
+      - name: net_revenue
+        description: Sale price, or 0 when the item was cancelled or returned.
+      - name: margin
+        description: Net revenue minus product cost, or 0 when cancelled or returned.
+
+  - name: fct_orders
+    description: One row per order.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_order_number
+        description: 1 for a customer's first order, 2 for their second, and so on.
+
+  - name: agg_daily_revenue
+    description: One row per calendar day.
+    columns:
+      - name: order_date
+        data_tests: [unique, not_null]
+
+  - name: fct_sessions
+    description: One row per visit to the shop.
+    columns:
+      - name: session_id
+        data_tests: [unique, not_null]

@@ -11,3 +11,6 @@ models:
     staging:
       +materialized: view
       +schema: "{{ env_var('BQ_STAGING_DATASET', 'staging') }}"
+    marts:
+      +materialized: table
+      +schema: "{{ env_var('BQ_MARTS_DATASET', 'marts') }}"
