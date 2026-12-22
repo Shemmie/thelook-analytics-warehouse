@@ -3,7 +3,7 @@ PYTHON ?= python3
 BIN := .venv/bin
 .DEFAULT_GOAL := help
 
-.PHONY: help setup env lint fmt test gcp-setup gcp-verify gcp-teardown validate-all
+.PHONY: help setup env lint fmt test gcp-setup gcp-verify gcp-teardown load validate-all
 
 help:  ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -33,6 +33,9 @@ gcp-verify:  ## Milestone 1 acceptance test (read-only, free)
 
 gcp-teardown:  ## Delete the datasets and service account
 	./scripts/teardown_gcp.sh
+
+load:  ## Load the public tables into the raw dataset
+	$(BIN)/python -m python.extract.thelook_loader
 
 validate-all: lint test  ## Everything that must pass before a commit
 	@echo "all checks passed"

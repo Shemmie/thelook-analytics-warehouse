@@ -38,8 +38,8 @@ Built in 8 milestones, one at a time. Still in progress.
 | # | Milestone | Status |
 |---|-----------|--------|
 | 1 | Project setup: BigQuery datasets, access, cost guardrails | done |
-| 2 | Load the public data into the raw layer | in progress |
-| 3 | dbt project and the staging layer | |
+| 2 | Load the public data into the raw layer | done |
+| 3 | dbt project and the staging layer | in progress |
 | 4 | Marts: dimensions and facts | |
 | 5 | Data quality tests and CI | |
 | 6 | Airflow orchestration | |
