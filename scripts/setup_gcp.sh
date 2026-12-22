@@ -123,7 +123,7 @@ if [[ "$WITH_KEY" == "1" ]]; then
 else
   yellow "==> no key minted. Local development uses Application Default Credentials:"
   yellow "      gcloud auth application-default login"
-  yellow "    Re-run with --with-key when Metabase or CI needs one (milestones 5 and 7)."
+  yellow "    Re-run with --with-key when Airflow or Metabase needs one (milestones 6 and 7)."
 fi
 
 echo

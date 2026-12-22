@@ -4,7 +4,7 @@ BIN := .venv/bin
 DBT := set -a; source .env; set +a; cd dbt && ../$(BIN)/dbt
 .DEFAULT_GOAL := help
 
-.PHONY: help setup env lint fmt test gcp-setup gcp-verify gcp-teardown load transform validate-all
+.PHONY: help setup env lint fmt test gcp-setup gcp-verify gcp-teardown load transform freshness parse validate-all
 
 help:  ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -43,5 +43,11 @@ load:  ## Load the public tables into the raw dataset
 transform:  ## Build and test the dbt models
 	$(DBT) build --profiles-dir .
 
-validate-all: lint test  ## Everything that must pass before a commit
+freshness:  ## Warn if the raw data is more than 36 hours old
+	$(DBT) source freshness --profiles-dir .
+
+parse:  ## Check that the dbt project is valid (no credentials needed)
+	$(DBT) parse --profiles-dir .
+
+validate-all: lint test parse  ## Everything that must pass before a commit
 	@echo "all checks passed"

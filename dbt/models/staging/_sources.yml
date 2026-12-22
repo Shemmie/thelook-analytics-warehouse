@@ -4,6 +4,10 @@ sources:
   - name: raw
     description: Untouched copies of bigquery-public-data.thelook_ecommerce.
     schema: "{{ env_var('BQ_RAW_DATASET', 'raw_thelook') }}"
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 36, period: hour}
     tables:
       - name: users
       - name: products
