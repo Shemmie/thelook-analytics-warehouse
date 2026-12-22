@@ -2,7 +2,7 @@
 
 These never touch BigQuery and need no credentials - the environment is
 passed in explicitly. That separation is the point: config errors should
-surface in a fast test, not at 02:00 in a DAG.
+surface in a fast test, not at 04:00 in a DAG.
 """
 
 import pytest

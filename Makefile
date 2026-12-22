@@ -4,7 +4,7 @@ BIN := .venv/bin
 DBT := set -a; source .env; set +a; cd dbt && ../$(BIN)/dbt
 .DEFAULT_GOAL := help
 
-.PHONY: help setup env lint fmt test gcp-setup gcp-verify gcp-teardown load transform freshness parse validate-all
+.PHONY: help setup env lint fmt test gcp-setup gcp-keys gcp-verify gcp-teardown load transform freshness parse up down validate-all
 
 help:  ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -31,6 +31,9 @@ test:  ## pytest (no network, no credentials needed)
 gcp-setup:  ## Create BigQuery datasets, service account and grants
 	./scripts/setup_gcp.sh
 
+gcp-keys:  ## Create the key file the Docker containers sign in with
+	./scripts/setup_gcp.sh --with-key
+
 gcp-verify:  ## Milestone 1 acceptance test (read-only, free)
 	./scripts/verify_setup.sh
 
@@ -48,6 +51,13 @@ freshness:  ## Warn if the raw data is more than 36 hours old
 
 parse:  ## Check that the dbt project is valid (no credentials needed)
 	$(DBT) parse --profiles-dir .
+
+up:  ## Start Airflow at http://localhost:8080
+	@test -f secrets/sa.json || (echo "secrets/sa.json is missing. Run: make gcp-keys" && exit 1)
+	docker compose up --build --detach
+
+down:  ## Stop the containers and keep their data
+	docker compose down
 
 validate-all: lint test parse  ## Everything that must pass before a commit
 	@echo "all checks passed"

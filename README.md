@@ -42,6 +42,6 @@ Built in 8 milestones, one at a time. Still in progress.
 | 3 | dbt project and the staging layer | done |
 | 4 | Marts: dimensions and facts | done |
 | 5 | Data quality tests and CI | done |
-| 6 | Airflow orchestration | in progress |
-| 7 | Metabase dashboards | |
+| 6 | Airflow orchestration | done |
+| 7 | Metabase dashboards | in progress |
 | 8 | Documentation and release | |
