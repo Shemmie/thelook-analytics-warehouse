@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Milestone 1 acceptance test. Read-only: creates nothing, deletes nothing,
+# Check the Google Cloud setup. Read-only: creates nothing, deletes nothing,
 # and the single BigQuery query it runs is a dry run, which is free.
 #
 set -uo pipefail
@@ -33,7 +33,7 @@ PASS=0; FAIL=0
 ok()   { green "  PASS  $*"; PASS=$((PASS+1)); }
 bad()  { red   "  FAIL  $*"; FAIL=$((FAIL+1)); }
 
-echo "Verifying milestone 1 for project: $GCP_PROJECT_ID"
+echo "Checking the setup of project: $GCP_PROJECT_ID"
 echo
 
 echo "[1] toolchain"
@@ -127,7 +127,7 @@ fi
 echo
 if [[ "$FAIL" -eq 0 ]]; then
   green "=============================================="
-  green " milestone 1 verified: $PASS checks passed"
+  green " setup verified: $PASS checks passed"
   green "=============================================="
 else
   red "=============================================="

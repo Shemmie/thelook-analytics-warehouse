@@ -34,7 +34,7 @@ gcp-setup:  ## Create BigQuery datasets, service account and grants
 gcp-keys:  ## Create the key files the Docker containers sign in with
 	./scripts/setup_gcp.sh --with-key
 
-gcp-verify:  ## Milestone 1 acceptance test (read-only, free)
+gcp-verify:  ## Check the Google Cloud setup (read-only, free)
 	./scripts/verify_setup.sh
 
 gcp-teardown:  ## Delete the datasets and service account
